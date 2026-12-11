@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPORT CLUB — Фитнес-центр в Стерлитамаке</title>
+  <!-- Шрифты: Bebas Neue (атлетичный, плакатный) + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ШАПКА -->
+  <header class="header" id="header">
+    <a href="#" class="logo">SPORT CLUB<span>.</span></a>
+    <nav class="nav">
+      <a href="#directions">Направления</a>
+      <a href="#trainers">Тренеры</a>
+      <a href="#pricing">Цены</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a href="#booking" class="btn-main">Пробное занятие</a>
+  </header>
+
+  <!-- ГЛАВНЫЙ ЭКРАН -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-badge">★ 5.0 — 514 отзывов на Яндекс.Картах</span>
+      <h1 class="hero-title">
+        <span>ТВОЁ ТЕЛО.</span>
+        <span>ТВОИ ПРАВИЛА.</span>
+      </h1>
+      <p class="hero-subtitle">Фитнес-центр с сауной, сайклингом и пол-дэнсом. Место, где рождается лучшая версия тебя.</p>
+      <a href="#booking" class="btn-pulse">Начать бесплатно</a>
+    </div>
+    <div class="scroll-hint">
+      <span>Листай вниз</span>
+      <div class="line"></div>
+    </div>
+  </section>
+
+  <!-- БЕГУЩАЯ СТРОКА -->
+  <div class="marquee">
+    <div class="marquee-content">
+      <span>СИЛА • ВЫНОСЛИВОСТЬ • ГИБКОСТЬ •</span>
+      <span>СИЛА • ВЫНОСЛИВОСТЬ • ГИБКОСТЬ •</span>
+    </div>
+  </div>
+
+  <!-- ЦИФРЫ (СЧЁТЧИКИ) -->
+  <section class="stats">
+    <div class="stat-item">
+      <div class="stat-number" data-target="5.0">0.0</div>
+      <p>Рейтинг на картах</p>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" data-target="514">0</div>
+      <p>Довольных клиентов</p>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" data-target="15">0</div>
+      <p>Направлений тренировок</p>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" data-target="23">0</div>
+      <p>Часа работы в сутки</p>
+    </div>
+  </section>
+
+  <!-- НАПРАВЛЕНИЯ (КАРУСЕЛЬ) -->
+  <section id="directions" class="section">
+    <div class="section-header">
+      <span class="subtitle">Выбери своё</span>
+      <h2>Направления</h2>
+    </div>
+    <div class="carousel" id="carousel">
+      <div class="carousel-track">
+        <div class="carousel-item">
+          <img src="images/cycling.jpeg" alt="Сайклинг">
+          <div class="carousel-label">Сайклинг</div>
+        </div>
+        <div class="carousel-item">
+          <img src="images/dance.jpeg" alt="Pole Dance">
+          <div class="carousel-label">Pole Dance</div>
+        </div>
+        <div class="carousel-item">
+          <img src="images/kick.jpeg" alt="Кикбоксинг">
+          <div class="carousel-label">Кикбоксинг</div>
+        </div>
+        <div class="carousel-item">
+          <img src="images/zymba.jpeg" alt="Зумба">
+          <div class="carousel-label">Зумба</div>
+        </div>
+        <div class="carousel-item">
+          <img src="images/joga.jpeg" alt="Йога">
+          <div class="carousel-label">Йога</div>
+        </div>
+      </div>
+    </div>
+    <p class="carousel-hint">← Листай, чтобы увидеть все направления →</p>
+  </section>
+
+  <!-- БЛОК "ПОДБЕРИ ТРЕНИРОВКУ" (ИНТЕРАКТИВ) -->
+  <section class="section quiz-section">
+    <div class="quiz-box">
+      <h2>Не знаешь, с чего начать?</h2>
+      <p>Ответь на один вопрос — мы подскажем направление.</p>
+      <div class="quiz-options">
+        <button class="quiz-btn" data-answer="Похудеть">Похудеть</button>
+        <button class="quiz-btn" data-answer="Набрать массу">Набрать массу</button>
+        <button class="quiz-btn" data-answer="Подтянуть спину">Подтянуть спину</button>
+      </div>
+      <div class="quiz-result" id="quizResult"></div>
+    </div>
+  </section>
+
+  <!-- ТРЕНЕРЫ -->
+  <section id="trainers" class="section">
+    <div class="section-header">
+      <span class="subtitle">Команда</span>
+      <h2>Тренеры</h2>
+    </div>
+    <div class="trainers-grid">
+      <div class="trainer-card">
+        <img src="images/man.jpeg" alt="Тренер">
+        <div class="trainer-info">
+          <h3>Евгений</h3>
+          <p>Рукопашный бой</p>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <img src="images/woman.jpeg" alt="Тренер">
+        <div class="trainer-info">
+          <h3>Есения Митряева</h3>
+          <p>Зумба</p>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <img src="images/woman2.jpeg" alt="Тренер">
+        <div class="trainer-info">
+          <h3>Анастасия Набиуллина</h3>
+          <p>Фитнес</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЦЕНЫ -->
+  <section id="pricing" class="section pricing-section">
+    <div class="section-header">
+      <span class="subtitle">Без скрытых платежей</span>
+      <h2>Абонементы</h2>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Разовое</h3>
+        <div class="price">500 <span>₽</span></div>
+        <p>Один визит в тренажёрный зал</p>
+        <a href="#booking" class="btn-ghost">Выбрать</a>
+      </div>
+      <div class="price-card featured">
+        <span class="badge">Хит</span>
+        <h3>Месяц</h3>
+        <div class="price">2 700 <span>₽</span></div>
+        <p>Безлимит + сауна</p>
+        <a href="#booking" class="btn-main">Выбрать</a>
+      </div>
+      <div class="price-card">
+        <h3>Год</h3>
+        <div class="price">14 190 <span>₽</span></div>
+        <p>Выгода 12 000 ₽ + заморозка</p>
+        <a href="#booking" class="btn-ghost">Выбрать</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФОРМА ЗАПИСИ -->
+  <section id="booking" class="cta-section">
+    <div class="cta-box">
+      <h2>Первое занятие — <span class="accent">бесплатно</span></h2>
+      <p>Оставь заявку, и мы подберём для тебя идеальную тренировку.</p>
+      <form id="bookingForm" novalidate>
+        <input type="text" id="name" placeholder="Твоё имя">
+        <input type="tel" id="phone" placeholder="Номер телефона">
+        <button type="submit" class="btn-pulse">Записаться</button>
+        <p id="success"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section id="contacts" class="section contacts">
+    <div class="contact-info">
+      <h2>Ждём тебя</h2>
+      <p><strong>Адрес:</strong>
+ул. Дружбы, 29Г, Стерлитамак</p>
+      <p><strong>Режим работы:</strong>
+Пн–Пт: 08:00–23:00
+Сб–Вс: 09:00–21:00</p>
+      <p><strong>Телефон:</strong>
+(3473) 20-12-20</p>
+    </div>
+    <div class="contact-map">
+      <iframe src="https://yandex.ru/map-widget/v1/?text=Стерлитамак%20Дружбы%2029Г" width="100%" height="400" loading="lazy" title="Карта — Sport Club"></iframe>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-logo">SPORT CLUB<span>.</span></div>
+    <p>© 2026 Фитнес-центр Sport Club • Стерлитамак</p>
+    <p class="disclaimer">Тренируйся с умом.</p>
+  </footer>
+
+  <!-- ПРИЛИПАЮЩАЯ ПАНЕЛЬ НА МОБИЛЕ -->
+  <div class="mobile-bar" id="mobileBar">
+    <span>Пробное — бесплатно</span>
+    <a href="#booking" class="btn-main">Записаться</a>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

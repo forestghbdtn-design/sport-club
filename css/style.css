@@ -1,0 +1,329 @@
+/* ===== БАЗА ===== */
+:root {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --text: #ffffff;
+  --muted: #888;
+  --accent: #00e5ff; /* Электрический голубой */
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+h1, h2, h3, .logo { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 2px; }
+.accent { color: var(--accent); }
+
+/* ===== ШАПКА ===== */
+.header {
+  position: fixed; top: 0; left: 0; width: 100%;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 5%; z-index: 1000; transition: all 0.4s;
+  background: transparent;
+}
+.header.scrolled {
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(15px);
+  padding: 15px 5%;
+  border-bottom: 1px solid #222;
+}
+.logo { font-size: 32px; color: #fff; text-decoration: none; }
+.logo span { color: var(--accent); }
+.nav { display: flex; gap: 35px; }
+.nav a {
+  color: #fff; text-decoration: none; font-size: 13px;
+  text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
+  position: relative; padding-bottom: 4px;
+}
+.nav a::after {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 0; height: 2px; background: var(--accent);
+  transition: width 0.3s;
+}
+.nav a:hover::after { width: 100%; }
+
+/* ===== КНОПКИ ===== */
+.btn-main {
+  display: inline-block; background: var(--accent); color: #000;
+  padding: 14px 32px; font-family: var(--font-display);
+  font-size: 18px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 1px; text-decoration: none; border: none; cursor: pointer;
+  transition: 0.3s;
+}
+.btn-main:hover { background: #fff; transform: translateY(-2px); }
+
+.btn-ghost {
+  display: inline-block; background: transparent; color: #fff;
+  padding: 14px 32px; font-family: var(--font-display);
+  font-size: 18px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 1px; text-decoration: none; border: 1px solid #444; cursor: pointer;
+  transition: 0.3s;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+.btn-pulse {
+  display: inline-block; background: var(--accent); color: #000;
+  padding: 18px 45px; font-family: var(--font-display);
+  font-size: 20px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 2px; text-decoration: none; border: none; cursor: pointer;
+  animation: pulse 2s infinite; transition: 0.3s;
+}
+.btn-pulse:hover { background: #fff; color: #000; animation: none; }
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.7); }
+  70% { box-shadow: 0 0 0 20px rgba(0, 229, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0); }
+}
+
+/* ===== HERO ===== */
+.hero {
+  height: 100vh; min-height: 700px; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; overflow: hidden;
+}
+.hero-overlay {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(180deg, rgba(10,10,10,0.6) 0%, rgba(10,10,10,0.95) 100%),
+              url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600') center/cover;
+}
+.hero-content { position: relative; z-index: 2; max-width: 1000px; padding: 0 20px; }
+.hero-badge {
+  display: inline-block; color: var(--accent); font-size: 14px;
+  letter-spacing: 3px; font-weight: 700; margin-bottom: 25px;
+  border: 1px solid rgba(0, 229, 255, 0.3); padding: 8px 20px; border-radius: 30px;
+}
+.hero-title {
+  font-size: 120px; line-height: 0.9; margin-bottom: 30px; letter-spacing: 4px;
+}
+.hero-title span { display: block; }
+.hero-subtitle {
+  font-size: 18px; color: #ccc; max-width: 600px; margin: 0 auto 40px;
+}
+.scroll-hint {
+  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  color: var(--muted); font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+}
+.scroll-hint .line {
+  width: 1px; height: 40px;
+  background: linear-gradient(180deg, var(--accent), transparent);
+  animation: scrollLine 2s infinite;
+}
+@keyframes scrollLine {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.3); }
+}
+
+/* ===== БЕГУЩАЯ СТРОКА ===== */
+.marquee {
+  background: var(--accent); color: #000; padding: 15px 0;
+  overflow: hidden; white-space: nowrap;
+}
+.marquee-content {
+  display: inline-block; animation: scroll 20s linear infinite;
+  font-family: var(--font-display); font-size: 28px; font-weight: 700;
+  letter-spacing: 3px;
+}
+.marquee-content span { margin: 0 30px; }
+@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ===== СЧЁТЧИКИ ===== */
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--surface); padding: 80px 5%;
+  border-bottom: 1px solid #222; text-align: center;
+}
+.stat-item { padding: 0 20px; }
+.stat-number {
+  display: inline-block; font-family: var(--font-display);
+  font-size: 72px; font-weight: 700; line-height: 1; color: #fff;
+}
+.stat-item p {
+  font-size: 13px; color: var(--muted); margin-top: 10px;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+
+/* ===== СЕКЦИИ ===== */
+.section { padding: 120px 5%; max-width: 1400px; margin: 0 auto; }
+.section-header { margin-bottom: 60px; }
+.subtitle {
+  display: block; font-size: 13px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 10px;
+}
+.section-header h2 { font-size: 72px; line-height: 1; }
+
+/* ===== КАРУСЕЛЬ НАПРАВЛЕНИЙ ===== */
+.carousel { overflow: hidden; cursor: grab; }
+.carousel:active { cursor: grabbing; }
+.carousel-track {
+  display: flex; gap: 20px; transition: transform 0.1s ease-out;
+}
+.carousel-item {
+  flex: 0 0 350px; height: 450px; position: relative;
+  border-radius: 8px; overflow: hidden;
+}
+.carousel-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s; filter: brightness(0.7);
+}
+.carousel-item:hover img { transform: scale(1.1); filter: brightness(0.9); }
+.carousel-label {
+  position: absolute; bottom: 20px; left: 20px;
+  font-family: var(--font-display); font-size: 28px;
+  font-weight: 700; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+.carousel-hint { text-align: center; color: var(--muted); margin-top: 20px; font-size: 14px; }
+
+/* ===== КВИЗ ===== */
+.quiz-section { background: var(--surface); max-width: 100%; text-align: center; }
+.quiz-box { max-width: 700px; margin: 0 auto; }
+.quiz-box h2 { font-size: 48px; margin-bottom: 20px; }
+.quiz-box p { color: #ccc; margin-bottom: 40px; }
+.quiz-options { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+.quiz-btn {
+  background: transparent; border: 1px solid #444; color: #fff;
+  padding: 15px 30px; font-family: var(--font-body); font-size: 16px;
+  cursor: pointer; transition: 0.3s; border-radius: 4px;
+}
+.quiz-btn:hover { border-color: var(--accent); color: var(--accent); }
+.quiz-result {
+  margin-top: 30px; font-size: 20px; font-weight: 600; color: var(--accent);
+  min-height: 30px;
+}
+
+/* ===== ТРЕНЕРЫ ===== */
+.trainers-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px;
+}
+.trainer-card {
+  position: relative; height: 500px; overflow: hidden; border-radius: 8px; cursor: pointer;
+}
+.trainer-card img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(100%) brightness(0.7);
+  transition: all 0.5s ease;
+}
+.trainer-card:hover img { filter: grayscale(0%) brightness(1); transform: scale(1.05); }
+.trainer-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 30px 25px;
+  background: linear-gradient(0deg, rgba(0,0,0,0.95) 0%, transparent 100%);
+}
+.trainer-info h3 { font-size: 26px; margin-bottom: 6px; }
+.trainer-info p { font-size: 14px; color:var(--accent); font-weight: 600; }
+
+/* ===== ЦЕНЫ ===== */
+.pricing-section { background: var(--surface); max-width: 100%; padding: 120px 5%; }
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px;
+  max-width: 1100px; margin: 0 auto;
+}
+.price-card {
+  background: #0a0a0a; border: 1px solid #222; padding: 40px 30px;
+  text-align: center; position: relative; transition: 0.3s;
+}
+.price-card:hover { transform: translateY(-10px); border-color: var(--accent); }
+.price-card.featured { border-color: var(--accent); background: #151515; }
+.price-card .badge {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--accent); color: #000; padding: 6px 20px;
+  font-family: var(--font-display); font-size: 14px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+}
+.price-card h3 { font-size: 22px; color: var(--muted); margin-bottom: 20px; letter-spacing: 2px; }
+.price-card .price { font-family: var(--font-display); font-size: 64px; font-weight: 700; line-height: 1; margin-bottom: 15px; }
+.price-card .price span { font-size: 28px; color: var(--accent); }
+.price-card p { color: var(--muted); font-size: 14px; margin-bottom: 30px; min-height: 42px; }
+
+/* ===== CTA ===== */
+.cta-section {
+  padding: 120px 5%; text-align: center;
+  background: linear-gradient(180deg, #0a0a0a 0%, #001a1f 100%);
+  border-top: 1px solid #222;
+}
+.cta-box { max-width: 600px; margin: 0 auto; }
+.cta-section h2 { font-size: 56px; margin-bottom: 20px; }
+.cta-section > p { color: #ccc; margin-bottom: 40px; }
+#bookingForm { display: flex; flex-direction: column; gap: 15px; }
+#bookingForm input {
+  padding: 18px 20px; background: rgba(255,255,255,0.03);
+  border: 1px solid #333; color: #fff; font-family: var(--font-body);
+  font-size: 16px; transition: 0.3s;
+}
+#bookingForm input:focus { outline: none; border-color: var(--accent); }
+#success { margin-top: 10px; font-size: 14px; font-weight: 600; }
+
+/* ===== КОНТАКТЫ ===== */
+.contacts { display: flex; gap: 60px; align-items: center; }
+.contact-info { flex: 1; }
+.contact-info h2 { font-size: 48px; margin-bottom: 30px; }
+.contact-info p { margin-bottom: 20px; font-size: 16px; color: #ccc; }
+.contact-info strong { color: #fff; }
+.contact-map { flex: 1; }
+.contact-map iframe { border-radius: 8px; filter: invert(90%) hue-rotate(180deg); }
+
+/* ===== ПОДВАЛ ===== */
+.footer { padding: 60px 5%; text-align: center; border-top: 1px solid #222; }
+.footer-logo { font-family: var(--font-display); font-size: 40px; font-weight: 700; margin-bottom: 15px; }
+.footer-logo span { color: var(--accent); }
+.footer p { color: var(--muted); font-size: 14px; }
+.disclaimer { font-size: 12px; margin-top: 15px; color: #444; }
+
+/* ===== МОБИЛЬНАЯ ПАНЕЛЬ ===== */
+.mobile-bar {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0;
+  background: #fff; color: #000; padding: 12px 16px;
+  justify-content: space-between; align-items: center;
+  z-index: 999; transform: translateY(100%); transition: transform 0.4s;
+}
+.mobile-bar.visible { transform: translateY(0); }
+.mobile-bar span { font-size: 13px; font-weight: 700; }
+.mobile-bar .btn-main { padding: 10px 20px; font-size: 14px; }
+
+/* ===== АДАПТИВ ===== */
+max-width: 900px {
+  .header { flex-direction: column; padding: 15px; gap: 12px; }
+  .nav { gap: 15px; }
+  .nav a { font-size: 11px; }
+  .header .btn-main { display: none; }
+
+  .hero-title { font-size: 64px; }
+  .hero-subtitle { font-size: 15px; }
+  .scroll-hint { display: none; }
+
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 40px; padding: 60px 5%; }
+  .stat-number { font-size: 56px; }
+
+  .section { padding: 70px 20px; }
+  .section-header h2 { font-size: 48px; }
+
+  .carousel-item { flex: 0 0 280px; height: 350px; }
+  .quiz-box h2 { font-size: 36px; }
+  .quiz-options { flex-direction: column; }
+
+  .trainers-grid { grid-template-columns: 1fr; }
+  .trainer-card { height: 400px; }
+
+  .pricing-section { padding: 70px 20px; }
+  .pricing-grid { grid-template-columns: 1fr; }
+
+  .cta-section { padding: 70px 20px; }
+  .cta-section h2 { font-size: 36px; }
+
+  .contacts { flex-direction: column; }
+  .contact-map iframe { height: 300px; }
+
+  .mobile-bar { display: flex; }
+  .footer { padding-bottom: 100px; }
+}
